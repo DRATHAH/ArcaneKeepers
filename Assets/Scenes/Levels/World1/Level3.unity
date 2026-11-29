@@ -5602,6 +5602,7 @@ GameObject:
   - component: {fileID: 3444030496108812141}
   - component: {fileID: 3122971817221174472}
   - component: {fileID: 64798688506259292}
+  - component: {fileID: 8788940027297081499}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -5609,6 +5610,33 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &8788940027297081499
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8788940027297081498}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1719e4e8159f4f040904ab90e1d5c1c9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Inventory
+  space: 14
+  selectedTowers:
+  - tower: {fileID: 0}
+    level: 1
+    amount: 1
+  - tower: {fileID: 0}
+    level: 1
+    amount: 1
+  - tower: {fileID: 0}
+    level: 1
+    amount: 1
+  - tower: {fileID: 0}
+    level: 1
+    amount: 1
+  towerNum: []
 --- !u!114 &9153517125705043166
 MonoBehaviour:
   m_ObjectHideFlags: 0

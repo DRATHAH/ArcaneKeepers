@@ -55,6 +55,7 @@ public class GameManager : MonoBehaviour
         if (PlayerManager.instance == null)
         {
             Debug.LogWarning("No PlayerManager: start from the character menu to bring a team into the level.");
+            Debug.Log(Inventory.instance);
             return;
         }
         foreach(TowerEntry tower in PlayerManager.instance.equippedTowers)
@@ -93,6 +94,19 @@ public class GameManager : MonoBehaviour
             lastRewards.Add(new TowerEntry { tower = entry.tower, level = entry.level, amount = entry.amount });
             Inventory.instance.Add(entry);
             Debug.Log("Added " +  entry.amount + " " + entry.tower.towerName);
+        }
+
+        PlayerManager.instance.SaveTowers(Inventory.instance);
+    }
+
+    public void SetMatchReward(List<TowerEntry> loot)
+    {
+        lastRewards.Clear();
+
+        foreach (TowerEntry entry in loot)
+        {
+            lastRewards.Add(new TowerEntry { tower = entry.tower, level = entry.level, amount = entry.amount });
+            Inventory.instance.Add(entry);
         }
 
         PlayerManager.instance.SaveTowers(Inventory.instance);

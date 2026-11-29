@@ -62,6 +62,20 @@ public class WinLossManager : MonoBehaviour
         }
     }
 
+    public void SetWinState(bool state)
+    {
+        if (state == false)
+        {
+            gameEnded = true;
+            Lose();
+        }
+        else
+        {
+            gameEnded = true;
+            Win();
+        }
+    }
+
     private void Win()
     {
         // Opens the next level on the level select

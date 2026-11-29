@@ -29,7 +29,7 @@ public class SlimeDeathAbility : MonoBehaviour, IDeathAbility
     public void OnDeathAbility()
     {
         activeAbility = true;
-        if(WaveManager.instance != null)
+        /*if(WaveManager.instance != null)
         {
             //Debug.Log(currentTile);
             if (currentTile == 0)
@@ -50,13 +50,32 @@ public class SlimeDeathAbility : MonoBehaviour, IDeathAbility
                 SpawnBaby(new Vector3(newbiePushForce, 0, -separationForce));
                 Debug.Log("One above, one below");
             }
+        }*/
+
+        if (transform.position.z <= -4)
+        {
+            SpawnBaby(new Vector3(newbiePushForce, 0, separationForce));
+            SpawnBaby(new Vector3(newbiePushForce, 0, 0));
+        }
+        else if (transform.position.z >= 4)
+        {
+            SpawnBaby(new Vector3(newbiePushForce, 0, 0));
+            SpawnBaby(new Vector3(newbiePushForce, 0, -separationForce));
+        }
+        else
+        {
+            SpawnBaby(new Vector3(newbiePushForce, 0, separationForce));
+            SpawnBaby(new Vector3(newbiePushForce, 0, -separationForce));
         }
     }
 
     private void SpawnBaby(Vector3 spawnPush)
     {
         GameObject newBaby = ObjectPool.pool.Create(bSlimePrefab, transform.position, Quaternion.identity);
-        WaveSpawner.instance.BonusSpawn(newBaby);
+        if (WaveManager.instance)
+        {
+            WaveSpawner.instance.BonusSpawn(newBaby);
+        }
         if (newBaby.TryGetComponent<IMovement>(out IMovement move))
         {
             move.Push(spawnPush, true);

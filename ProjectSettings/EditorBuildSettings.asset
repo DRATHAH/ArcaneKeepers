@@ -35,5 +35,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Loading.unity
     guid: e8e6de77637f0f644952bb83b0bdaf80
+  - enabled: 1
+    path: Assets/Scenes/Levels/World1/Endless.unity
+    guid: 2ba5116a485181040890a229402eb5db
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
