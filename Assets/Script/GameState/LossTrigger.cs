@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class LossTrigger : MonoBehaviour
 {
@@ -18,8 +19,16 @@ public class LossTrigger : MonoBehaviour
     {
         if(other.tag == "Enemy")
         {
-            WinLossManager.instance.SetFocus(other.bounds.center);
-            WinLossManager.instance.loser = true;
+            if (SceneManager.GetActiveScene().name.Equals("Endless"))
+            {
+                WinLossManager.instance.SetFocus(other.bounds.center);
+                EndlessWave.instance.EndGame();
+            }
+            else
+            {
+                WinLossManager.instance.SetFocus(other.bounds.center);
+                WinLossManager.instance.loser = true;
+            }
         }
     }
 }

@@ -16,6 +16,21 @@ public class EnemyTier
 
 public class EndlessWave : MonoBehaviour
 {
+    #region Singleton
+    public static EndlessWave instance;
+
+    private void Awake()
+    {
+        if (instance != null)
+        {
+            Debug.LogWarning("More than one instance of Endless Wave Manager found!");
+            return;
+        }
+
+        instance = this;
+    }
+    #endregion
+
     public List<Vector3> spawnPoints = new List<Vector3>();
     public List<EnemyTier> enemyTiers = new List<EnemyTier>();
     [Tooltip("How many waves are required before the tier goes up")]
