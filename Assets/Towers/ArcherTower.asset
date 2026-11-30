@@ -15,7 +15,7 @@ MonoBehaviour:
   rarity: 0
   towerName: Archer
   description: Shoots arrows down the lane from far away.
-  health: 10
+  health: 200
   levelScaling: 0.5
   attackSoundName: Arrow
   closeAttack:

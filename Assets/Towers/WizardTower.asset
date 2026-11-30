@@ -15,7 +15,7 @@ MonoBehaviour:
   rarity: 0
   towerName: Wizard
   description: Hurls magic bolts at enemies from long range.
-  health: 10
+  health: 350
   levelScaling: 0.5
   attackSoundName: FireArrow
   closeAttack:

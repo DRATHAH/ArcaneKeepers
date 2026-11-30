@@ -15,7 +15,7 @@ MonoBehaviour:
   rarity: 0
   towerName: Cleric
   description: Heals nearby keepers to keep the squad standing.
-  health: 10
+  health: 150
   levelScaling: 0.5
   attackSoundName: HealPool
   closeAttack:

@@ -15,7 +15,7 @@ MonoBehaviour:
   rarity: 0
   towerName: Knight
   description: A sturdy wall that blocks enemies and patches itself up.
-  health: 10
+  health: 750
   levelScaling: 0.5
   attackSoundName: 
   closeAttack:

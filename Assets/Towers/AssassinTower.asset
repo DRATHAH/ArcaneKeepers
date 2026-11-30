@@ -15,7 +15,7 @@ MonoBehaviour:
   rarity: 0
   towerName: Assassin
   description: Quick stabs up close. Strikes even faster when cornered.
-  health: 10
+  health: 350
   levelScaling: 0.5
   attackSoundName: Stab
   closeAttack:
