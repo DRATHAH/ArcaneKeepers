@@ -71,6 +71,8 @@ public class GameManager : MonoBehaviour
 
     public void GetMatchReward()
     {
+        PlayerManager.instance.LoadTowers(Inventory.instance);
+
         lastRewards.Clear();
         for (int i = 0;i < lootRolls; i++)
         {
@@ -101,6 +103,7 @@ public class GameManager : MonoBehaviour
 
     public void SetMatchReward(List<TowerEntry> loot)
     {
+        PlayerManager.instance.LoadTowers(Inventory.instance);
         lastRewards.Clear();
 
         foreach (TowerEntry entry in loot)
