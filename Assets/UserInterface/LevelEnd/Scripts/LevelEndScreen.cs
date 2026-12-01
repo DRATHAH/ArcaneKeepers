@@ -341,7 +341,10 @@ public class LevelEndScreen : MonoBehaviour
             rays.rectTransform.localScale = Vector3.one * Mathf.Lerp(0.15f, 1f, e);
             rays.color = FxKit.WithAlpha(gold, Mathf.Lerp(0.9f, 0.4f, e));
         });
-
+        if (SceneManager.GetActiveScene().name.Equals("Endless"))
+        {
+            winTitle = "LEVEL COMPLETE";
+        }
         TMP_Text title = MakeTitle(winTitle, 150f, gold, titlePos + new Vector2(0, 10));
         StartCoroutine(Letters(title, 0.05f, 0.45f, true));
         Burst(titlePos, cream, 1.6f);
