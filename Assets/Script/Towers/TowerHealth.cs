@@ -31,6 +31,9 @@ public class TowerHealth : HealthBase
         damageFlash = GetComponent<ColorFlash>();
         towerRelocate = GetComponent<TowerRelocate>();
         anim = GetComponentInChildren<Animator>();
+
+        TowerBase towerBase = GetComponent<TowerBase>();
+        maxHealth = maxHealth * Mathf.Clamp(1 + towerBase.tower.tower.levelScaling * towerBase.tower.tower.levelScaling * (towerBase.tower.level - 1), 1, float.MaxValue);
     }
 
     private void OnEnable()

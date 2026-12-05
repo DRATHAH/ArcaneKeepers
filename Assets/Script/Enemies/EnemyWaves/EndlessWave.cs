@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System;
 using System.Collections;
 using TMPro;
+using UnityEngine.Android;
 
 [Serializable]
 public class EnemyTier
@@ -37,6 +38,7 @@ public class EndlessWave : MonoBehaviour
     public int waveTierIncrement = 3;
     public float waveDelay = 5;
     public TMP_Text waveText;
+    public List<GameObject> levelObj = new List<GameObject>();
 
     int currentWave = 0;
     float spawnRate = 2;
@@ -45,10 +47,24 @@ public class EndlessWave : MonoBehaviour
     int spawnedEnemiesNum = 0;
     List<GameObject> spawnedEnemies = new List<GameObject>();
     bool waveStarted = false;
+    GameObject currentLevelObj;
 
     private void Start()
     {
+        waveText.text = "Choose Your Map!";
+        currentLevelObj = ObjectPool.pool.Create(levelObj[0], Vector3.zero, Quaternion.identity);
+    }
+
+    public void SetLevel(int level)
+    {
+        ObjectPool.pool.Destroy(currentLevelObj);
+        currentLevelObj = ObjectPool.pool.Create(levelObj[level], Vector3.zero, Quaternion.identity);
+    }
+
+    public void BeginEndless()
+    {
         waveText.text = "Prepare Your Defenses!";
+        waveText.transform.GetComponent<Animator>().SetTrigger("waveStarted");
         StartCoroutine(StartNextWave());
     }
 

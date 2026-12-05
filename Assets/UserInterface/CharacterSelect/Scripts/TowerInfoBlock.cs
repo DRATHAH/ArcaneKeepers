@@ -63,7 +63,7 @@ public class TowerInfoBlock : MonoBehaviour
     void Fill(bool animate)
     {
         Tower tower = entry.tower;
-        healthValue.text = tower.health.ToString();
+        healthValue.text = Health(tower, entry.level).ToString();
         bool heals = Heals(tower);
         powerLabel.text = heals ? "HEALING" : "DAMAGE";
         powerIcon.sprite = heals ? healIcon : damageIcon;
@@ -170,6 +170,11 @@ public class TowerInfoBlock : MonoBehaviour
             damage = Mathf.Max(damage, tower.farAttack.damage);
         }
         return Mathf.RoundToInt(damage * Mathf.Max(1, 1 + tower.levelScaling * (level - 1)));
+    }
+
+    public static int Health(Tower tower, int level)
+    {
+        return Mathf.RoundToInt(tower.health * Mathf.Clamp(1 + tower.levelScaling * tower.levelScaling * (level - 1), 1, float.MaxValue));
     }
 
     public void Upgrade()
